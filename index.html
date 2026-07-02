@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>千房グループ | デリバリーご注文ありがとうございます</title>
+<meta name="description" content="千房グループのデリバリーをご利用いただき、誠にありがとうございます。ご利用可能な店舗一覧はこちらからご確認いただけます。">
+<style>
+  :root{
+    --plate:#1c1714;
+    --plate-2:#25201c;
+    --sauce:#9c2b1b;
+    --sauce-light:#c2432a;
+    --cream:#f4ead6;
+    --cream-dim:#cfc3ac;
+    --mayo:#fdf8ef;
+    --gold:#c9a24b;
+    --line:#3a332c;
+    --pill-bg:#332b23;
+    --pill-border:#4a4034;
+    --muted:#8f8577;
+    --footer:#6f6659;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--plate);
+    color:var(--cream);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .mincho{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  }
+
+  /* header */
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 0 16px;
+  }
+  .header span{
+    font-size:16px;
+    letter-spacing:4px;
+    color:var(--gold);
+  }
+
+  /* hero */
+  .hero{
+    padding:8px 28px 32px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--sauce-light);
+    margin:0 0 12px;
+    font-weight:500;
+  }
+  .hero h1{
+    font-size:22px;
+    line-height:1.9;
+    color:var(--cream);
+    margin:0;
+    font-weight:500;
+  }
+  .hero p{
+    font-size:14px;
+    line-height:2;
+    color:var(--cream-dim);
+    margin:16px 0 0;
+  }
+
+  /* zigzag divider */
+  .zigzag{ display:block; width:100%; height:20px; }
+
+  .sauce-bar{ background:var(--sauce); height:22px; }
+
+  /* store section */
+  .stores{
+    background:var(--plate-2);
+    padding:28px 20px 32px;
+    flex:1;
+  }
+  .stores-title-row{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .stores-title-row .rule{
+    width:16px;height:2px;background:var(--gold);display:inline-block;
+  }
+  .stores h2{
+    font-size:17px;
+    color:var(--cream);
+    font-weight:500;
+    margin:0;
+  }
+  .stores-hint{
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 20px 24px;
+  }
+
+  details{
+    margin-bottom:10px;
+    border:0.5px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  details summary{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 16px;
+    cursor:pointer;
+    background:#2c2620;
+    -webkit-tap-highlight-color:transparent;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::marker{ content:""; }
+
+  .region-name{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    color:var(--cream);
+    font-weight:500;
+  }
+  .region-name svg{ flex:0 0 auto; }
+  .region-meta{ display:flex; align-items:center; gap:10px; }
+  .region-count{ font-size:12px; color:var(--muted); }
+  .chevron{
+    transition:transform 0.2s ease;
+    color:var(--muted);
+  }
+  details[open] .chevron{ transform:rotate(180deg); }
+
+  .store-list{
+    padding:14px 16px 16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .store-pill{
+    font-size:13px;
+    color:var(--cream);
+    background:var(--pill-bg);
+    border:0.5px solid var(--pill-border);
+    border-radius:999px;
+    padding:7px 14px;
+    line-height:1.4;
+    text-decoration:none;
+    display:inline-block;
+    transition:border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .store-pill:active,
+  .store-pill:hover{
+    border-color:var(--sauce-light);
+    color:var(--mayo);
+    background:#3a3025;
+  }
+
+  /* footer */
+  .footer{
+    padding:24px 24px 32px;
+    text-align:center;
+    border-top:0.5px solid var(--line);
+  }
+  .footer p{
+    font-size:11px;
+    color:var(--footer);
+    margin:0;
+    letter-spacing:1px;
+  }
+
+  @media (min-width:481px){
+    .wrap{ box-shadow:0 0 40px rgba(0,0,0,0.4); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <span class="mincho">千房グループ</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">DELIVERY THANK YOU</p>
+    <h1 class="mincho">デリバリーのご注文<br>ありがとうございます。</h1>
+    <p>お味はいかがでしたか？<br>ぜひ店舗の方にもお越しいただき、<br>当店自慢のお好み焼・鉄板焼を<br>ご賞味ください。</p>
+  </section>
+
+  <svg class="zigzag" viewBox="0 0 480 20" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="0,4 24,16 48,4 72,16 96,4 120,16 144,4 168,16 192,4 216,16 240,4 264,16 288,4 312,16 336,4 360,16 384,4 408,16 432,4 456,16 480,4"
+      fill="none" stroke="#fdf8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="sauce-bar"></div>
+
+  <main class="stores">
+    <div class="stores-title-row">
+      <span class="rule"></span>
+      <h2 class="mincho">ご利用可能店舗</h2>
+    </div>
+    <p class="stores-hint">地域をタップして店舗をご確認ください</p>
+
+    <details open>
+      <summary>
+        <span class="region-name">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c2432a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.14-7-11a7 7 0 0 1 14 0c0 4.86-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+          大阪府内
+        </span>
+        <span class="region-meta">
+          <span class="region-count">17店舗</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </summary>
+      <div class="store-list">
+        <a class="store-pill" href="https://shop.chibo.com/detail/3/" target="_blank" rel="noopener">千日前本店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/28/" target="_blank" rel="noopener">道頓堀ビル店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/37392/" target="_blank" rel="noopener">CHIBO Diversity 道頓堀ビル店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/10/" target="_blank" rel="noopener">リノアス八尾支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/12/" target="_blank" rel="noopener">堺東支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/14/" target="_blank" rel="noopener">曽根崎支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/17/" target="_blank" rel="noopener">ハービスPLAZA梅田支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/16/" target="_blank" rel="noopener">京橋京阪モール支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/24/" target="_blank" rel="noopener">あべのキューズモール支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/80/" target="_blank" rel="noopener">名代JO-TERRACE OSAKA店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/13/" target="_blank" rel="noopener">高槻阪急スクエア支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/29/" target="_blank" rel="noopener">ぷれじでんと南本店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/31/" target="_blank" rel="noopener">ぷれじでんとシェラトン都ホテル大阪店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/30/" target="_blank" rel="noopener">ぷれじでんと北店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/36/" target="_blank" rel="noopener">ぷれじでんとオー・エム・ホテル日航ビル店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/102/" target="_blank" rel="noopener">ぷれじでんと大丸心斎橋店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/93680/" target="_blank" rel="noopener">ぷれじでんとRetreat</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="region-name">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c2432a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.14-7-11a7 7 0 0 1 14 0c0 4.86-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+          関西・中部地域
+        </span>
+        <span class="region-meta">
+          <span class="region-count">2店舗</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </summary>
+      <div class="store-list">
+        <a class="store-pill" href="https://shop.chibo.com/detail/11/" target="_blank" rel="noopener">京都アバンティ支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/92/" target="_blank" rel="noopener">ららぽーと名古屋みなとアクルス支店</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="region-name">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c2432a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.14-7-11a7 7 0 0 1 14 0c0 4.86-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+          首都圏
+        </span>
+        <span class="region-meta">
+          <span class="region-count">8店舗</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </summary>
+      <div class="store-list">
+        <a class="store-pill" href="https://shop.chibo.com/detail/19/" target="_blank" rel="noopener">有楽町ビックカメラ支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/20/" target="_blank" rel="noopener">そごう横浜店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/22/" target="_blank" rel="noopener">ルミネ立川支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/81/" target="_blank" rel="noopener">セレオ八王子支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/79/" target="_blank" rel="noopener">リンクス池袋支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/94/" target="_blank" rel="noopener">舞 イクスピアリ店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/106/" target="_blank" rel="noopener">有明ガーデン支店</a>
+        <a class="store-pill" href="https://shop.chibo.com/detail/15/" target="_blank" rel="noopener">華 恵比寿ガーデンプレイス店</a>
+      </div>
+    </details>
+  </main>
+
+  <footer class="footer">
+    <p>CHIBO HOLDINGS CO., LTD.</p>
+  </footer>
+
+</div>
+</body>
+</html>
